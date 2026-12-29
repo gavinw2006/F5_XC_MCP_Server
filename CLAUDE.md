@@ -56,6 +56,7 @@ src/
 | `F5_XC_API_TOKEN` | F5 XC API token | — |
 | `F5_XC_DEFAULT_NAMESPACE` | Default namespace for operations | `system` |
 | `F5_XC_DRY_RUN` | Set to `false` to enable live API calls | `true` |
+| `F5_XC_ENABLE_SHELL` | Set to `true` to expose the `shell_exec` tool (arbitrary bash on the server host, ignores dry-run) | `false` |
 | `XC_DOCS_DIR` | Path to local docs directory | `./docs` |
 | `F5_XC_TF_BIN` | Path to terraform binary | `terraform` (system PATH) |
 | `F5_XC_P12_PATH` | Path to `.p12` certificate for Terraform auth | — |

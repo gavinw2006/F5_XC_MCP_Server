@@ -35,7 +35,7 @@ registerLoadBalancerTools(server, xcClient, config);
 registerSecurityTools(server, xcClient, config);
 registerApiSecurityTools(server, xcClient, config);
 registerTerraformTools(server, tfRunner, config);
-registerSystemTools(server);
+registerSystemTools(server, config);
 registerDnsTools(server, xcClient, config);
 registerWafScanningTools(server, xcClient, config);
 registerDnsLbTools(server, xcClient, config);

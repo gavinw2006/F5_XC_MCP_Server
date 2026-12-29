@@ -6,6 +6,10 @@ All notable changes to the F5 XC MCP Server are documented here.
 
 ## [Unreleased]
 
+### Security
+- `shell_exec` is now disabled by default; set `F5_XC_ENABLE_SHELL=true` to expose it
+- `shell_exec` is now annotated with `destructiveHint: true`
+
 ### Deployment
 - MCP server now exposed via HTTPS using Caddy with automatic Let's Encrypt certificate
 - Caddy 2.11.2 installed as TLS-terminating reverse proxy on the Azure VM
