@@ -13,7 +13,14 @@ export function handleApiError(error: unknown): string {
       case 400: return `Error: Bad request — ${detail}. Check the request body and parameters.`;
       case 401: return "Error: Authentication failed. Verify your API token or certificate is valid.";
       case 403: return "Error: Permission denied. Your credentials may lack the required role/namespace access.";
-      case 404: return "Error: Resource not found. Check the name, namespace, and tenant.";
+      case 404: {
+        // An unknown API path comes back as plain text, a missing object as JSON
+        const raw = typeof error.response?.data === "string" ? error.response.data : "";
+        if (raw.includes("API Group could not be determined")) {
+          return `Error: Unknown F5 XC API path — ${error.config?.method?.toUpperCase()} ${error.config?.url}. This is a wrong endpoint in the tool, not a missing object.`;
+        }
+        return `Error: Resource not found — ${detail}. Check the name, namespace, and tenant.`;
+      }
       case 409: return `Error: Conflict — ${detail}. The resource may already exist.`;
       case 429: return "Error: Rate limit exceeded. Wait a moment before retrying.";
       case 500: return `Error: F5 XC internal server error — ${detail}.`;

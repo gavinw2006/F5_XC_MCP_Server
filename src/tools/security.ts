@@ -4,6 +4,9 @@ import type { AppConfig } from "../types.js";
 import { F5XcClient, handleApiError } from "../services/f5-xc-client.js";
 import { DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, CHARACTER_LIMIT } from "../constants.js";
 
+// F5 XC API quirk: the collection is spelled "service_policys". "service_policies" returns 404.
+const SERVICE_POLICY_COLLECTION = "service_policys";
+
 const PaginationSchema = {
   page_start: z.number().int().min(0).default(0).describe("Pagination offset"),
   page_limit: z.number().int().min(1).max(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE).describe("Max items to return"),
@@ -196,7 +199,7 @@ Args:
       try {
         const result = await client.request({
           method: "GET",
-          path: `/api/config/namespaces/${encodeURIComponent(namespace)}/service_policies`,
+          path: `/api/config/namespaces/${encodeURIComponent(namespace)}/${SERVICE_POLICY_COLLECTION}`,
           query: { page_start, page_limit },
         });
         return { content: [{ type: "text", text: truncate(JSON.stringify(result, null, 2)) }], structuredContent: result as Record<string, unknown> };
@@ -219,7 +222,7 @@ Args:
     },
     async ({ namespace, name }) => {
       try {
-        const result = await client.request({ method: "GET", path: `/api/config/namespaces/${encodeURIComponent(namespace)}/service_policies/${encodeURIComponent(name)}` });
+        const result = await client.request({ method: "GET", path: `/api/config/namespaces/${encodeURIComponent(namespace)}/${SERVICE_POLICY_COLLECTION}/${encodeURIComponent(name)}` });
         return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result as Record<string, unknown> };
       } catch (err) {
         return { content: [{ type: "text", text: handleApiError(err) }] };
@@ -266,7 +269,7 @@ Args:
       try {
         const result = await client.request({
           method: "POST",
-          path: `/api/config/namespaces/${encodeURIComponent(namespace)}/service_policies`,
+          path: `/api/config/namespaces/${encodeURIComponent(namespace)}/${SERVICE_POLICY_COLLECTION}`,
           body: { metadata: buildMetadata({ name, namespace, description, labels }), spec },
           dryRun,
         });
@@ -294,7 +297,7 @@ Args:
       try {
         const result = await client.request({
           method: "PUT",
-          path: `/api/config/namespaces/${encodeURIComponent(namespace)}/service_policies/${encodeURIComponent(name)}`,
+          path: `/api/config/namespaces/${encodeURIComponent(namespace)}/${SERVICE_POLICY_COLLECTION}/${encodeURIComponent(name)}`,
           body: { metadata: buildMetadata({ name, namespace, description, labels }), spec },
           dryRun,
         });
@@ -319,7 +322,7 @@ Args:
     },
     async ({ namespace, name, dryRun }) => {
       try {
-        const result = await client.request({ method: "DELETE", path: `/api/config/namespaces/${encodeURIComponent(namespace)}/service_policies/${encodeURIComponent(name)}`, dryRun });
+        const result = await client.request({ method: "DELETE", path: `/api/config/namespaces/${encodeURIComponent(namespace)}/${SERVICE_POLICY_COLLECTION}/${encodeURIComponent(name)}`, dryRun });
         return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result as Record<string, unknown> };
       } catch (err) {
         return { content: [{ type: "text", text: handleApiError(err) }] };
