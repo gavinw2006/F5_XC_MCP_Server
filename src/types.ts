@@ -8,6 +8,8 @@ export interface AppConfig {
   keyPath?: string;
   defaultNamespace: string;
   dryRun: boolean;
+  // Registers the shell_exec tool (arbitrary commands on the host)
+  enableShell: boolean;
   // Terraform fallback
   tfBin?: string;
   p12Path?: string;

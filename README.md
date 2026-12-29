@@ -324,6 +324,7 @@ Also ensure `terraform` is installed on the server (`F5_XC_TF_BIN` to override p
 | `F5_XC_KEY_PATH` | — | PEM private key path (mTLS + Terraform auth) |
 | `F5_XC_DEFAULT_NAMESPACE` | `system` | Default namespace for tools |
 | `F5_XC_DRY_RUN` | `true` | `false` to enable live API calls |
+| `F5_XC_ENABLE_SHELL` | `false` | `true` to expose `shell_exec`, which runs arbitrary bash commands on the server host (ignores dry-run, can read server credentials) |
 | `TRANSPORT` | `stdio` | `http` for remote HTTP mode |
 | `PORT` | `3000` | HTTP port when `TRANSPORT=http` |
 | `F5_XC_TF_BIN` | `terraform` | Path to terraform binary |
