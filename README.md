@@ -244,7 +244,7 @@ After setup:
 
 ### Observability / Synthetic Monitoring (UC-8)
 
-> Alert policies endpoint spells as `alert_policys` (API quirk). `host_header` and `use_origin_server_name` are mutually exclusive in health check specs.
+> Alert and service policy endpoints are spelled `alert_policys` and `service_policys` (API quirk). `host_header` and `use_origin_server_name` are mutually exclusive in health check specs.
 
 | Tool | Description |
 |---|---|

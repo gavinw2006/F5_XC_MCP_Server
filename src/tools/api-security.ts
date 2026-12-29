@@ -389,10 +389,9 @@ F5 XC API base path examples:
   - /api/config/namespaces/{ns}/http_loadbalancers — HTTP LBs
   - /api/config/namespaces/{ns}/origin_pools — origin pools
   - /api/config/namespaces/{ns}/app_firewalls — WAF policies
-  - /api/config/namespaces/{ns}/service_policies — service policies
+  - /api/config/namespaces/{ns}/service_policys — service policies (API spells it "policys")
   - /api/config/namespaces/{ns}/api_definitions — API definitions (shared/app ns only, not system)
   - /api/config/namespaces/{ns}/app_api_groups — API endpoint groups
-  - /api/config/namespaces/{ns}/web_app_scanners — Web App Scanning configs
   - /api/config/namespaces/{ns}/tcp_loadbalancers — TCP LBs
   - /api/object_store/namespaces/{ns}/stored_objects/swagger — list swagger specs
   - /api/object_store/namespaces/{ns}/stored_objects/swagger/{name} — PUT to upload swagger spec
